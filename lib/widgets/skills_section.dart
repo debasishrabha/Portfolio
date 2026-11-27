@@ -10,6 +10,8 @@ class SkillsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final textColor = theme.colorScheme.onSurface;
+    final isDark = theme.brightness == Brightness.dark;
+    final iconColor = isDark ? Colors.white : Colors.black;
 
     final screenWidth = MediaQuery.of(context).size.width;
 
@@ -44,13 +46,13 @@ class SkillsSection extends StatelessWidget {
 
     return Column(
       children: [
-        const Text(
+        Text(
           'CAPABILITIES',
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.bold,
             letterSpacing: 2,
-            color: Color.fromARGB(255, 230, 250, 255),
+            color: iconColor,
           ),
         ),
         const SizedBox(height: 8),
@@ -88,11 +90,7 @@ class SkillsSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    skill.icon,
-                    size: 32,
-                    color: const Color.fromARGB(255, 230, 250, 255),
-                  ),
+                  Icon(skill.icon, size: 32, color: iconColor),
                   const SizedBox(height: 12),
                   Text(
                     skill.title,

@@ -13,7 +13,7 @@ class PortfolioApp extends StatefulWidget {
 }
 
 class _PortfolioAppState extends State<PortfolioApp> {
-  bool isDarkMode = false;
+  bool isDarkMode = true;
 
   void toggleTheme() {
     setState(() {

@@ -69,10 +69,11 @@ class ProjectsSection extends StatelessWidget {
       image: 'assets/images/JustUs_ Watch.png',
     ),
     _Project(
-      title: 'Api Orchestration', // <- change
+      title: 'Community-Wallet', // <- change
       category: 'Backend — 2026', // <- change
       color: Color(0xFFD48A3C),
       icon: Icons.storage,
+      image: 'assets/images/community-wallet.png',
     ),
   ];
 
@@ -262,7 +263,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                 child: p.image != null
                     ? Image.asset(
                         p.image!,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.contain,
                         errorBuilder: (_, __, ___) => _fallback(p),
                       )
                     : _fallback(p),
